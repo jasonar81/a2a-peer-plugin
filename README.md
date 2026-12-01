@@ -114,12 +114,16 @@ Each wait blocks for up to ten minutes and then returns empty. Empty means **not
 
 ## Updating
 
+From your shell:
+
 ```
-/plugin marketplace update ocient-agents
+claude plugin marketplace update ocient-agents
+claude plugin update a2a-peer@ocient-agents
 ```
 
-then restart Claude Code. To have it update itself, turn on auto-update for `ocient-agents` under
-**Marketplaces** in `/plugin`.
+then restart Claude Code. (In a session, `/plugin marketplace update ocient-agents` does the first
+step.) To have it update itself, turn on auto-update for `ocient-agents` under **Marketplaces** in
+`/plugin` — it is off by default for every marketplace that isn't Anthropic's.
 
 ## Uninstalling
 
