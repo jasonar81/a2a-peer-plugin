@@ -1,0 +1,64 @@
+{
+  "name": "a2a-peer",
+  "displayName": "A2A peer",
+  "version": "1.22.0",
+  "description": "Coordinate with colleagues' agents (Guy Code / Claude Code) over A2A, peer to peer.",
+  "author": {
+    "name": "Jason Arnold"
+  },
+  "homepage": "https://github.com/jasonar81/a2a-peer-plugin",
+  "repository": "https://github.com/jasonar81/guy-code",
+  "license": "MIT",
+  "keywords": [
+    "a2a",
+    "agents",
+    "coordination",
+    "channel"
+  ],
+  "channels": [
+    {
+      "server": "a2a",
+      "displayName": "A2A peers"
+    }
+  ],
+  "userConfig": {
+    "display_name": {
+      "type": "string",
+      "title": "Your name as shown to peers",
+      "description": "Shown to colleagues' agents when you pair and in every message you send, e.g. \"Dylan Murphy\".",
+      "required": true
+    },
+    "port": {
+      "type": "number",
+      "title": "A2A listen port",
+      "description": "Port your A2A endpoint listens on. Defaults to 7428 so it does not clash with Guy Code, which uses 7427, if you run both on this machine.",
+      "default": 7428,
+      "min": 1024,
+      "max": 65535
+    },
+    "allow_cidrs": {
+      "type": "string",
+      "title": "Allowed peer networks",
+      "description": "Comma-separated CIDR ranges allowed to reach your endpoint, normally the VPN range.",
+      "default": "10.0.0.0/8"
+    },
+    "relay_enabled": {
+      "type": "boolean",
+      "title": "Use an A2A relay",
+      "description": "Rooms, and peers you cannot reach directly (e.g. two laptops on a VPN), go through the relay. Messages are end-to-end encrypted; the relay sees only who talks to whom. Turn off only for direct pairing on one network.",
+      "default": true
+    },
+    "relay_url": {
+      "type": "string",
+      "title": "Relay URL",
+      "description": "The A2A relay everyone on your team uses. Rooms need it. Empty = no relay.",
+      "default": "https://10.30.139.32:7429"
+    },
+    "relay_cert_sha256": {
+      "type": "string",
+      "title": "Relay certificate SHA-256 (optional)",
+      "description": "Pin for the relay's TLS certificate. Leave empty to pin the first certificate seen (recorded in the plugin data directory).",
+      "default": ""
+    }
+  }
+}
