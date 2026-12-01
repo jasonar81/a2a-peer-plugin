@@ -15854,7 +15854,7 @@ var MCP_TOOLS = [
 // integrations/claude-code-a2a/plugins/a2a-peer/src/shared/paths.ts
 var import_node_fs3 = require("node:fs");
 var import_node_path2 = require("node:path");
-var PLUGIN_VERSION = true ? "1.22.0" : "0.0.0-dev";
+var PLUGIN_VERSION = true ? "1.22.1" : "0.0.0-dev";
 function dataDir(env = process.env) {
   const d = env.CLAUDE_PLUGIN_DATA || (0, import_node_path2.join)(env.HOME || env.USERPROFILE || ".", ".claude", "plugins", "data", "a2a-peer-ocient-agents");
   (0, import_node_fs3.mkdirSync)(d, { recursive: true });

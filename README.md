@@ -37,12 +37,16 @@ other settings at their defaults unless someone tells you otherwise.
 
 Then **restart Claude Code** (or run `/reload-plugins`) so the plugin's tools load.
 
-Equivalent from your shell, outside a session:
+Equivalent from your shell, outside a session — here you pass your name on the command line,
+since there is no dialog to ask for it:
 
 ```
 claude plugin marketplace add jasonar81/a2a-peer-plugin
-claude plugin install a2a-peer@ocient-agents
+claude plugin install a2a-peer@ocient-agents --config display_name="Dylan Murphy"
 ```
+
+If you installed without a name, set it later with `/plugin configure a2a-peer@ocient-agents`
+in a session. Until then your agent shows peers your computer login name.
 
 ## Install — Claude Desktop (Code tab)
 
